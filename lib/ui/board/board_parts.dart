@@ -35,7 +35,7 @@ class StatusDropTarget extends StatelessWidget {
             color: highlighted
                 ? scheme.primaryContainer.withValues(alpha: 0.5)
                 : scheme.surfaceContainerLowest,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: highlighted ? scheme.primary : scheme.outlineVariant,
               width: highlighted ? 2 : 1,
@@ -66,7 +66,7 @@ class StatusHeader extends StatelessWidget {
     final theme = Theme.of(context);
     return InkWell(
       onTap: onTap,
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
         child: Semantics(
@@ -77,9 +77,10 @@ class StatusHeader extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  title,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
+                  title.toUpperCase(),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1,
                   ),
                 ),
               ),
@@ -89,14 +90,14 @@ class StatusHeader extends StatelessWidget {
                   vertical: 2,
                 ),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.secondaryContainer,
+                  color: theme.colorScheme.primary,
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
                   '$count',
                   style: theme.textTheme.labelMedium?.copyWith(
-                    color: theme.colorScheme.onSecondaryContainer,
-                    fontWeight: FontWeight.w700,
+                    color: theme.colorScheme.onPrimary,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
               ),

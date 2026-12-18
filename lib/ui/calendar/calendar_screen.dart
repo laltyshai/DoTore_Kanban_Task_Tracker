@@ -7,6 +7,7 @@ import '../../providers/repository_providers.dart';
 import '../../providers/task_editor_provider.dart';
 import '../../providers/tasks_provider.dart';
 import '../task/task_editor_screen.dart';
+import '../widgets/header_icon_button.dart';
 import 'agenda_list.dart';
 import 'quick_add_bar.dart';
 import 'task_calendar.dart';
@@ -32,12 +33,12 @@ class CalendarScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Calendar'),
         actions: [
-          IconButton(
+          HeaderIconButton(
             tooltip: 'Go to today',
             icon: const Icon(Icons.today_outlined),
             onPressed: notifier.goToToday,
           ),
-          IconButton(
+          HeaderIconButton(
             tooltip: 'Show ${nextSpan.label.toLowerCase()}',
             icon: Icon(
               nextSpan == CalendarSpan.week

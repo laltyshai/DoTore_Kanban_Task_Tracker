@@ -88,6 +88,44 @@ class TasksNotifier extends Notifier<List<Task>> {
     _reload();
   }
 
+  /// Removes [label] (case-insensitive) from every task that has it.
+  Future<void> removeLabel(String label) async {
+    final key = label.trim().toLowerCase();
+    bool has(Task t) => t.labels.any((l) => l.trim().toLowerCase() == key);
+    await _rewrite(
+      state.where(has),
+      (t) => t.copyWith(
+        labels: [
+          for (final l in t.labels)
+            if (l.trim().toLowerCase() != key) l,
+        ],
+      ),
+    );
+  }
+
+  /// Moves every task in category [from] (case-insensitive) to [to].
+  Future<void> reassignCategory(String from, String to) async {
+    final key = from.trim().toLowerCase();
+    await _rewrite(
+      state.where((t) => t.category.trim().toLowerCase() == key),
+      (t) => t.copyWith(category: to),
+    );
+  }
+
+  /// Saves [change] applied to each of [affected] in one write, bumping
+  /// `updatedAt` so a later backup merge sees the edit.
+  Future<void> _rewrite(
+    Iterable<Task> affected,
+    Task Function(Task) change,
+  ) async {
+    final updated = [
+      for (final t in affected) change(t).copyWith(updatedAt: _now()),
+    ];
+    if (updated.isEmpty) return;
+    await _repo.upsertAll(updated);
+    _reload();
+  }
+
   Future<void> delete(String id) async {
     await _repo.delete(id);
     _reload();
