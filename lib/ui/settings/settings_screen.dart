@@ -5,9 +5,12 @@ import '../../data/models/app_settings.dart';
 import '../../providers/settings_provider.dart';
 import '../backup/backup_screen.dart';
 import '../widgets/setting_choice.dart';
+import 'manage_categories_screen.dart';
+import 'manage_labels_screen.dart';
 import 'setting_options.dart';
 
-/// Settings tab: theme, board layout, and the way into Backup & restore.
+/// Settings tab: theme, board layout, and the ways into Categories, Labels
+/// and Backup & restore.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -35,6 +38,28 @@ class SettingsScreen extends ConsumerWidget {
             options: boardLayoutOptions,
             selected: settings.boardLayout,
             onChanged: notifier.setBoardLayout,
+          ),
+          const SizedBox(height: 8),
+          _SettingsTile(
+            icon: Icons.category_outlined,
+            title: 'Categories',
+            subtitle: 'Add, recolor or delete task categories',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ManageCategoriesScreen(),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          _SettingsTile(
+            icon: Icons.label_outline,
+            title: 'Labels',
+            subtitle: 'Add, recolor or delete task labels',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ManageLabelsScreen(),
+              ),
+            ),
           ),
           const SizedBox(height: 8),
           _SettingsTile(

@@ -10,6 +10,7 @@ import '../../providers/task_editor_provider.dart';
 import '../../providers/tasks_provider.dart';
 import '../task/task_editor_screen.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/header_icon_button.dart';
 import '../widgets/random_pick_dialog.dart';
 import '../widgets/task_card.dart';
 import 'active_filter_chips.dart';
@@ -41,12 +42,12 @@ class BoardScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Board'),
         actions: [
-          IconButton(
+          HeaderIconButton(
             tooltip: 'Pick a random task',
             icon: const Icon(Icons.casino_outlined),
             onPressed: hasTasks ? () => _pickRandom(context, ref) : null,
           ),
-          IconButton(
+          HeaderIconButton(
             tooltip: 'Filter & sort',
             icon: Badge(
               isLabelVisible: filter.hasFilters,

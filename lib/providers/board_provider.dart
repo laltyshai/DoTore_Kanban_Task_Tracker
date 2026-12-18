@@ -13,7 +13,23 @@ final boardFilterProvider = NotifierProvider<BoardFilterNotifier, BoardFilter>(
 
 class BoardFilterNotifier extends Notifier<BoardFilter> {
   @override
-  BoardFilter build() => BoardFilter();
+  BoardFilter build() {
+    // A label/category deleted in Settings must not stay as an active filter
+    // (it would hide every task).
+    ref.listen(settingsProvider, (prev, next) {
+      if (prev == null) return;
+      final gone = (
+        labels: prev.labels.toSet().difference(next.labels.toSet()),
+        categories: prev.categories.toSet().difference(next.categories.toSet()),
+      );
+      if (gone.labels.isEmpty && gone.categories.isEmpty) return;
+      state = state.copyWith(
+        labels: state.labels.difference(gone.labels),
+        categories: state.categories.difference(gone.categories),
+      );
+    });
+    return BoardFilter();
+  }
 
   void toggleLabel(String label) =>
       state = state.copyWith(labels: _toggle(state.labels, label));
