@@ -64,11 +64,18 @@ abstract final class AppTheme {
           borderSide: BorderSide(color: color, width: width),
         );
 
+    // No press/hover/ripple effect anywhere in the app (see CLAUDE.md).
+    const noOverlay = WidgetStatePropertyAll<Color?>(Colors.transparent);
+
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
       fontFamily: fontFamily,
       scaffoldBackgroundColor: background,
+      splashFactory: NoSplash.splashFactory,
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      hoverColor: Colors.transparent,
       appBarTheme: AppBarTheme(
         backgroundColor: background,
         foregroundColor: scheme.onSurface,
@@ -86,6 +93,7 @@ abstract final class AppTheme {
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
+        overlayColor: noOverlay,
         height: 76,
         backgroundColor: scheme.surface,
         surfaceTintColor: Colors.transparent,
@@ -119,6 +127,9 @@ abstract final class AppTheme {
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
+        splashColor: Colors.transparent,
+        hoverColor: Colors.transparent,
+        focusColor: Colors.transparent,
         backgroundColor: scheme.primary,
         foregroundColor: scheme.onPrimary,
         elevation: 0,
@@ -132,6 +143,8 @@ abstract final class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
+          splashFactory: NoSplash.splashFactory,
+          overlayColor: Colors.transparent,
           backgroundColor: scheme.primary,
           foregroundColor: scheme.onPrimary,
           minimumSize: const Size(0, 44),
@@ -145,6 +158,8 @@ abstract final class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
+          splashFactory: NoSplash.splashFactory,
+          overlayColor: Colors.transparent,
           foregroundColor: scheme.onSurface,
           minimumSize: const Size(0, 44),
           side: BorderSide(color: scheme.outlineVariant, width: 1.5),
@@ -157,6 +172,8 @@ abstract final class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
+          splashFactory: NoSplash.splashFactory,
+          overlayColor: Colors.transparent,
           foregroundColor: scheme.onSurface,
           shape: controlShape,
           textStyle: const TextStyle(
@@ -165,7 +182,15 @@ abstract final class AppTheme {
           ),
         ),
       ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          splashFactory: NoSplash.splashFactory,
+          overlayColor: Colors.transparent,
+        ),
+      ),
       checkboxTheme: CheckboxThemeData(
+        overlayColor: noOverlay,
+        splashRadius: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
         side: BorderSide(color: scheme.outline, width: 2),
         fillColor: WidgetStateProperty.resolveWith(

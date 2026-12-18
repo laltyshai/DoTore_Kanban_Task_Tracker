@@ -52,6 +52,7 @@ Terms used in this codebase and in explanations. Each entry points to real code.
 | **LongPressDraggable** | Wraps a widget so a long press picks it up and it follows your finger; carries a value (`data`). | each card in `lib/ui/board/kanban_column.dart` |
 | **DragTarget** | An area that accepts a dragged value when you let go over it. | each `KanbanColumn` accepts a `Task` and calls `onMove` |
 | **Bottom sheet** | A panel that slides up from the bottom of the screen. | `FilterSortSheet.show` |
+| **Ink / splash / overlay** | The ripple, press highlight and hover tint Material draws when you touch a widget. This app turns all of them off; selection is shown by fill, border or check mark instead. | `AppTheme._build` in `lib/core/theme/app_theme.dart` (`NoSplash`, transparent `overlayColor`) |
 | **Seeded Random** | `Random(42)` always produces the same sequence, so tests of random picking are repeatable. | `randomProvider` override in `test/providers/board_provider_test.dart` |
 
 ## Dates & calendar

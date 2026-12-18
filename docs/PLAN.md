@@ -35,6 +35,8 @@ No backend. All data lives in a local database.
 
 "Messy Can" is modeled as a `TaskStatus` value (per the README's enum), so promoting an idea to the board is just a status change.
 
+- **No touch effects:** no ripple, ink splash, press highlight or hover overlay anywhere; `AppTheme` disables them globally (`NoSplash`, transparent overlays). State is shown by fill/border/check instead.
+
 ---
 
 ## 3. Folder Structure

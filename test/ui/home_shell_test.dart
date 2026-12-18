@@ -56,6 +56,15 @@ void main() {
     }
   });
 
+  test('touch effects are disabled in both themes', () {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      expect(theme.splashFactory, NoSplash.splashFactory);
+      expect(theme.splashColor, Colors.transparent);
+      expect(theme.highlightColor, Colors.transparent);
+      expect(theme.hoverColor, Colors.transparent);
+    }
+  });
+
   test('themes use the brand font and palette', () {
     final light = AppTheme.light();
     final dark = AppTheme.dark();

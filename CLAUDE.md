@@ -98,6 +98,12 @@ lib/
 ### Styling
 - Colors from `core/theme/app_colors.dart`, theme from `core/theme/app_theme.dart`; prefer
   `Theme.of(context).colorScheme`. No raw hex outside `core/theme/`.
+- **No press / ink / ripple / hover effects, anywhere.** `AppTheme` turns them off globally
+  (`splashFactory: NoSplash`, transparent splash/highlight/hover, `overlayColor` transparent on
+  buttons, nav bar, chips, checkbox, FAB). Don't re-enable them, and don't set `splashColor`,
+  `overlayColor`, `InkSparkle` or a custom `splashFactory` on a widget. New button/chip themes
+  added to `app_theme.dart` must set a transparent `overlayColor` too. Prefer a visible state
+  change (fill, border, check) over a touch effect.
 
 ### Reuse first
 Before adding a widget, provider or helper, search `ui/widgets/`, `core/utils/` and
