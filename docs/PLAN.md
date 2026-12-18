@@ -44,7 +44,7 @@ lib/
   main.dart                     # init Hive, ProviderScope, runApp
   app.dart                      # MaterialApp, theme, bottom navigation shell
   core/
-    theme/app_colors.dart       # pastel pink/blue, off-white, charcoal
+    theme/app_colors.dart       # Todore palette: pastel pink #FFD9E8 / blue #BCD8FF on #F7F9FD, near-black text
     theme/app_theme.dart        # light + dark ThemeData, Plus Jakarta Sans
     utils/random_picker.dart    # shared random selection helper
   data/
@@ -206,6 +206,7 @@ Each phase ends with the app building and running on an Android emulator, plus i
 ### Phase 8 — Polish & release prep
 - [ ] Empty states for every screen; loading/error states from `AsyncValue`.
 - [x] Dark mode toggle in settings; respect system setting by default. The Backup tab became **Settings** (Theme · Backup & restore); `TaskTrackerApp` watches `settings.themeMode`, saved in Hive.
+- [x] Categories/labels management (Settings → Categories, Labels): add, pick a palette color (stored in `AppSettings`, kept by backups, `TagColors` + `TagColorsScope` feed `LabelChip`/`CategoryBadge`), delete with confirm. Deleting a label removes it from tasks; deleting a category asks where its tasks move (last category can't be deleted). Removed values are also cleared from the board filter.
 - [ ] Accessibility: contrast check of pastel colors against charcoal text, semantic labels on icon buttons, large-text layout check.
 - [ ] Android: app name, launcher icon, `minSdk` check for plugins, release build (`flutter build apk --release`).
 - [ ] `flutter analyze` clean, all tests green.
