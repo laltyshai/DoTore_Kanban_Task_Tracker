@@ -38,7 +38,7 @@ void main() {
     const tabs = {
       'Calendar': 'Nothing scheduled',
       'Messy Can': 'The can is empty',
-      'Settings': 'Backup & restore',
+      'Settings': 'Categories',
       'Board': 'No tasks yet',
     };
 
@@ -64,8 +64,8 @@ void main() {
     expect(dark.textTheme.bodyMedium?.fontFamily, AppTheme.fontFamily);
     expect(light.scaffoldBackgroundColor, AppColors.offWhite);
     expect(dark.scaffoldBackgroundColor, AppColors.darkBackground);
-    expect(light.colorScheme.primary, AppColors.pinkStrong);
-    expect(light.colorScheme.secondary, AppColors.blueStrong);
+    expect(light.colorScheme.primary, AppColors.blueStrong);
+    expect(light.colorScheme.primaryContainer, AppColors.pink);
     expect(light.colorScheme.onSurface, AppColors.charcoal);
   });
 }

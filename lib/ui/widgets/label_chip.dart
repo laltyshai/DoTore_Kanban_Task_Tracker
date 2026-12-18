@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/label_colors.dart';
+import 'tag_colors_scope.dart';
 
-/// GitHub-style label pill: colored background (fixed per label name) with
-/// readable text.
+/// GitHub-style label pill: colored background (picked in Settings, else
+/// fixed per label name) with readable text.
 class LabelChip extends StatelessWidget {
   const LabelChip({super.key, required this.label});
 
@@ -11,7 +12,7 @@ class LabelChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = LabelColors.of(label);
+    final color = TagColorsScope.of(context).forLabel(label);
     return Semantics(
       label: 'Label $label',
       excludeSemantics: true,
