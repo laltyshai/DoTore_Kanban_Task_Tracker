@@ -114,7 +114,37 @@ void main() {
       ),
     );
     final decoration = pill.decoration! as BoxDecoration;
-    expect(decoration.color, const Color(0xFF0075CA).withValues(alpha: 0.8));
+    expect(decoration.color, const Color(0xFF0075CA).withValues(alpha: 0.6));
     expect((decoration.border! as Border).top.color, const Color(0xFF0075CA));
+  });
+
+  testWidgets('LabelChip can be tapped, selected and removed', (tester) async {
+    var taps = 0;
+    var removed = 0;
+    Future<void> pump({bool selected = false, bool removable = false}) =>
+        tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: LabelChip(
+                label: 'Urgent',
+                selected: selected,
+                onTap: removable ? null : () => taps++,
+                onDeleted: removable ? () => removed++ : null,
+              ),
+            ),
+          ),
+        );
+
+    await pump();
+    expect(find.byIcon(Icons.check), findsNothing);
+    await tester.tap(find.text('Urgent'));
+    expect(taps, 1);
+
+    await pump(selected: true);
+    expect(find.byIcon(Icons.check), findsOneWidget);
+
+    await pump(removable: true);
+    await tester.tap(find.byTooltip('Remove Urgent'));
+    expect(removed, 1);
   });
 }

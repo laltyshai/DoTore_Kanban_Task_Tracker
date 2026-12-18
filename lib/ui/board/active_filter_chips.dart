@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/models/board_filter.dart';
 import '../../data/models/task.dart';
+import '../widgets/label_chip.dart';
 
 /// Horizontal row of removable chips, one per active filter, plus "Clear".
 class ActiveFilterChips extends StatelessWidget {
@@ -27,7 +28,12 @@ class ActiveFilterChips extends StatelessWidget {
         if (filter.priorities.contains(p))
           _chip('${p.label} priority', () => onRemovePriority(p)),
       for (final c in filter.categories) _chip(c, () => onRemoveCategory(c)),
-      for (final l in filter.labels) _chip('#$l', () => onRemoveLabel(l)),
+      for (final l in filter.labels)
+        LabelChip(
+          label: l,
+          onDeleted: () => onRemoveLabel(l),
+          deleteTooltip: 'Remove $l filter',
+        ),
       ActionChip(
         avatar: const Icon(Icons.clear_all, size: 18),
         label: const Text('Clear'),

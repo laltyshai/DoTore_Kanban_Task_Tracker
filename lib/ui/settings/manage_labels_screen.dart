@@ -22,6 +22,7 @@ class ManageLabelsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Labels')),
       body: TagManagerView(
+        asLabelChips: true,
         items: [
           for (final label in settings.labels)
             TagRowData(

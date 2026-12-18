@@ -5,6 +5,7 @@ import '../../data/models/board_filter.dart';
 import '../../data/models/task.dart';
 import '../../providers/board_provider.dart';
 import '../widgets/choice_chip_group.dart';
+import '../widgets/label_chip.dart';
 import '../widgets/multi_choice_chip_group.dart';
 import '../widgets/priority_indicator.dart';
 
@@ -88,11 +89,17 @@ class FilterSortSheet extends ConsumerWidget {
                   style: Theme.of(context).textTheme.bodyMedium,
                 )
               else
-                MultiChoiceChipGroup<String>(
-                  options: options.labels,
-                  selected: filter.labels,
-                  labelOf: (l) => l,
-                  onToggle: notifier.toggleLabel,
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final l in options.labels)
+                      LabelChip(
+                        label: l,
+                        selected: filter.labels.contains(l),
+                        onTap: () => notifier.toggleLabel(l),
+                      ),
+                  ],
                 ),
               const SizedBox(height: 24),
               Row(

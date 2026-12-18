@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../widgets/add_item_field.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/label_chip.dart';
 
 /// One row of [TagManagerView]: a category or label with its usage.
 class TagRowData {
@@ -36,6 +37,7 @@ class TagManagerView extends StatelessWidget {
     required this.onAdd,
     required this.onPickColor,
     required this.onDelete,
+    this.asLabelChips = false,
   });
 
   final List<TagRowData> items;
@@ -46,6 +48,9 @@ class TagManagerView extends StatelessWidget {
   final ValueChanged<String> onAdd;
   final ValueChanged<String> onPickColor;
   final ValueChanged<String> onDelete;
+
+  /// Draws each name as a [LabelChip] (labels) instead of plain text.
+  final bool asLabelChips;
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +69,7 @@ class TagManagerView extends StatelessWidget {
           for (final item in items)
             _TagRow(
               item: item,
+              asLabelChip: asLabelChips,
               onPickColor: () => onPickColor(item.name),
               onDelete: () => onDelete(item.name),
             ),
@@ -75,11 +81,13 @@ class TagManagerView extends StatelessWidget {
 class _TagRow extends StatelessWidget {
   const _TagRow({
     required this.item,
+    required this.asLabelChip,
     required this.onPickColor,
     required this.onDelete,
   });
 
   final TagRowData item;
+  final bool asLabelChip;
   final VoidCallback onPickColor;
   final VoidCallback onDelete;
 
@@ -89,16 +97,24 @@ class _TagRow extends StatelessWidget {
     final count = item.taskCount;
     return Card(
       child: ListTile(
-        leading: Container(
-          width: 28,
-          height: 28,
-          decoration: BoxDecoration(
-            color: item.color,
-            shape: BoxShape.circle,
-            border: Border.all(color: scheme.outlineVariant, width: 2),
-          ),
-        ),
-        title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+        // A label chip already shows its color, so no color dot next to it.
+        leading: asLabelChip
+            ? null
+            : Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: item.color,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: scheme.outlineVariant, width: 2),
+                ),
+              ),
+        title: asLabelChip
+            ? Align(
+                alignment: Alignment.centerLeft,
+                child: LabelChip(label: item.name),
+              )
+            : Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Text(
           count == 0 ? 'Not used' : '$count ${count == 1 ? 'task' : 'tasks'}',
         ),

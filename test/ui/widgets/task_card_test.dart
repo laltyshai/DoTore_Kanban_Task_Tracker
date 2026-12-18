@@ -170,7 +170,7 @@ void main() {
       ),
     );
     final decoration = pill.decoration! as BoxDecoration;
-    expect(decoration.color, LabelColors.of('urgent').withValues(alpha: 0.8));
+    expect(decoration.color, LabelColors.of('urgent').withValues(alpha: 0.6));
     expect((decoration.border! as Border).top.color, LabelColors.of('urgent'));
   });
 
