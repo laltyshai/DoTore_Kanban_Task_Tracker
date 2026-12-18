@@ -5,6 +5,7 @@ import '../../data/models/task.dart';
 import 'category_badge.dart';
 import 'label_chip.dart';
 import 'priority_indicator.dart';
+import 'status_chip.dart';
 
 /// Compact task summary: priority, title, labels, category, subtask ratio,
 /// due date,
@@ -44,9 +45,9 @@ class TaskCard extends StatelessWidget {
         onLongPress: onLongPress,
         child: Padding(
           padding: EdgeInsets.fromLTRB(
+            14,
             12,
-            12,
-            onDoneChanged == null ? 12 : 0,
+            onDoneChanged == null ? 14 : 0,
             12,
           ),
           child: Row(
@@ -55,24 +56,26 @@ class TaskCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Tag on the left, priority pill on the right.
                     Row(
                       children: [
-                        PriorityIndicator(priority: task.priority),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            task.title,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                              decoration: isDone
-                                  ? TextDecoration.lineThrough
-                                  : null,
-                            ),
-                          ),
+                        Flexible(child: CategoryBadge(category: task.category)),
+                        const Spacer(),
+                        PriorityIndicator(
+                          priority: task.priority,
+                          showLabel: true,
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      task.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        decoration: isDone ? TextDecoration.lineThrough : null,
+                      ),
                     ),
                     if (task.labels.isNotEmpty) ...[
                       const SizedBox(height: 8),
@@ -85,29 +88,41 @@ class TaskCard extends StatelessWidget {
                         ],
                       ),
                     ],
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
-                      crossAxisAlignment: WrapCrossAlignment.center,
+                    const SizedBox(height: 10),
+                    Divider(color: theme.colorScheme.outlineVariant),
+                    const SizedBox(height: 6),
+                    // Due date and subtasks on the left, status on the right.
+                    Row(
                       children: [
-                        CategoryBadge(category: task.category),
-                        if (task.subtasks.isNotEmpty)
-                          _Meta(
-                            icon: Icons.checklist,
-                            text: task.subtaskRatio,
-                            semanticLabel:
-                                '${task.completedSubtasks} of '
-                                '${task.subtasks.length} subtasks done',
+                        Expanded(
+                          child: Wrap(
+                            spacing: 10,
+                            runSpacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              if (due != null)
+                                _Meta(
+                                  icon: Icons.event_outlined,
+                                  text: overdue
+                                      ? 'Overdue · ${AppDates.formatRelative(due, now)}'
+                                      : AppDates.formatRelative(due, now),
+                                  color: overdue
+                                      ? theme.colorScheme.error
+                                      : null,
+                                ),
+                              if (task.subtasks.isNotEmpty)
+                                _Meta(
+                                  icon: Icons.checklist,
+                                  text: task.subtaskRatio,
+                                  semanticLabel:
+                                      '${task.completedSubtasks} of '
+                                      '${task.subtasks.length} subtasks done',
+                                ),
+                            ],
                           ),
-                        if (due != null)
-                          _Meta(
-                            icon: Icons.event_outlined,
-                            text: overdue
-                                ? 'Overdue · ${AppDates.formatRelative(due, now)}'
-                                : AppDates.formatRelative(due, now),
-                            color: overdue ? theme.colorScheme.error : null,
-                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        StatusChip(status: task.status),
                       ],
                     ),
                   ],
@@ -146,7 +161,7 @@ class _Meta extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = Theme.of(context).textTheme.labelMedium?.copyWith(
       color: color,
-      fontWeight: color != null ? FontWeight.w600 : null,
+      fontWeight: color != null ? FontWeight.w800 : FontWeight.w600,
     );
     return Semantics(
       label: semanticLabel,

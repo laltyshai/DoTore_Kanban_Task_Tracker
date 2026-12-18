@@ -83,7 +83,8 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('Done'), findsOneWidget);
+    // Column headings are drawn uppercase.
+    expect(find.text('DONE'), findsOneWidget);
     expect(find.text('No tasks'), findsOneWidget);
   });
 

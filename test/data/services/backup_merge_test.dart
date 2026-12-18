@@ -65,4 +65,16 @@ void main() {
     expect(merged.labels, ['Home', 'diy']);
     expect(mergeSettings(mine, null), mine);
   });
+
+  test('settings merge adds backup colors but keeps ours on conflict', () {
+    final merged = mergeSettings(
+      AppSettings(labelColors: const {'home': 1}),
+      AppSettings(
+        labelColors: const {'home': 2, 'diy': 3},
+        categoryColors: const {'work': 4},
+      ),
+    );
+    expect(merged.labelColors, {'home': 1, 'diy': 3});
+    expect(merged.categoryColors, {'work': 4});
+  });
 }

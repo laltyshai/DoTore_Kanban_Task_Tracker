@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/label_colors.dart';
 import 'add_item_field.dart';
+import 'tag_colors_scope.dart';
 
 /// Current labels as removable chips, known labels as quick-add suggestions,
 /// and a field to type a new one.
@@ -23,6 +24,7 @@ class LabelInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = TagColorsScope.of(context);
     final used = {for (final l in labels) l.toLowerCase()};
     final unused = [
       for (final s in suggestions)
@@ -60,7 +62,7 @@ class LabelInput extends StatelessWidget {
                 ActionChip(
                   avatar: const Icon(Icons.add, size: 16),
                   // Colored edge previews the color the label will get.
-                  side: BorderSide(color: LabelColors.of(s), width: 2),
+                  side: BorderSide(color: colors.forLabel(s), width: 2),
                   label: Text(s),
                   onPressed: () => onAdd(s),
                 ),
@@ -81,7 +83,7 @@ class _ColoredLabelChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = LabelColors.of(label);
+    final color = TagColorsScope.of(context).forLabel(label);
     final onColor = LabelColors.onColor(color);
     return InputChip(
       label: Text(label),
