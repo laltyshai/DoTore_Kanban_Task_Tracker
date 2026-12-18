@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'gradient_segmented.dart';
+
 /// One choice in a [SettingChoice].
 class SettingOption<T> {
   const SettingOption(this.value, this.label, this.icon, {this.description});
@@ -13,7 +15,7 @@ class SettingOption<T> {
 }
 
 /// A setting whose options are all visible at once: a titled card with one
-/// segmented button per option. One tap changes the setting; no dialog.
+/// segment per option (the selected one has the gradient). One tap changes the setting; no dialog.
 class SettingChoice<T> extends StatelessWidget {
   const SettingChoice({
     super.key,
@@ -60,21 +62,18 @@ class SettingChoice<T> extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            SegmentedButton<T>(
-              // Fill the card width so each option is a large tap target.
-              expandedInsets: EdgeInsets.zero,
-              showSelectedIcon: false,
+            GradientSegmented<T>(
               segments: [
                 for (final o in options)
-                  ButtonSegment(
+                  GradientSegment(
                     value: o.value,
-                    icon: Icon(o.icon),
-                    label: Text(o.label),
+                    label: o.label,
+                    icon: o.icon,
                     tooltip: '$title: ${o.label}',
                   ),
               ],
-              selected: {selected},
-              onSelectionChanged: (s) => onChanged(s.single),
+              selected: selected,
+              onChanged: onChanged,
             ),
             if (description != null) ...[
               const SizedBox(height: 8),

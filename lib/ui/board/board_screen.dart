@@ -10,6 +10,7 @@ import '../../providers/task_editor_provider.dart';
 import '../../providers/tasks_provider.dart';
 import '../task/task_editor_screen.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/gradient_fab.dart';
 import '../widgets/header_icon_button.dart';
 import '../widgets/random_pick_dialog.dart';
 import '../widgets/task_card.dart';
@@ -58,7 +59,7 @@ class BoardScreen extends ConsumerWidget {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: GradientFab(
         onPressed: () =>
             TaskEditorScreen.open(context, const TaskEditorArgs.create()),
         icon: const Icon(Icons.add),

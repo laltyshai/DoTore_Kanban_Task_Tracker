@@ -4,6 +4,7 @@ import '../board/board_screen.dart';
 import '../calendar/calendar_screen.dart';
 import '../messy_can/messy_can_screen.dart';
 import '../settings/settings_screen.dart';
+import '../widgets/gradient_pill.dart';
 
 /// Bottom navigation with the four main areas of the app.
 /// Uses an [IndexedStack] so each tab keeps its scroll/state when switching.
@@ -43,22 +44,22 @@ class _HomeShellState extends State<HomeShell> {
           destinations: const [
             NavigationDestination(
               icon: Icon(Icons.view_kanban_outlined),
-              selectedIcon: Icon(Icons.view_kanban),
+              selectedIcon: _SelectedTab(Icons.view_kanban),
               label: 'Board',
             ),
             NavigationDestination(
               icon: Icon(Icons.calendar_month_outlined),
-              selectedIcon: Icon(Icons.calendar_month),
+              selectedIcon: _SelectedTab(Icons.calendar_month),
               label: 'Calendar',
             ),
             NavigationDestination(
               icon: Icon(Icons.lightbulb_outline),
-              selectedIcon: Icon(Icons.lightbulb),
+              selectedIcon: _SelectedTab(Icons.lightbulb),
               label: 'Messy Can',
             ),
             NavigationDestination(
               icon: Icon(Icons.settings_outlined),
-              selectedIcon: Icon(Icons.settings),
+              selectedIcon: _SelectedTab(Icons.settings),
               label: 'Settings',
             ),
           ],
@@ -66,4 +67,15 @@ class _HomeShellState extends State<HomeShell> {
       ),
     );
   }
+}
+
+/// Icon of the selected tab, drawn on the blue→pink gradient pill.
+class _SelectedTab extends StatelessWidget {
+  const _SelectedTab(this.icon);
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) =>
+      GradientPill(width: 56, height: 32, borderAlpha: 0.2, child: Icon(icon));
 }

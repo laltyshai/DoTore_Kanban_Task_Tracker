@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_3_11/core/theme/app_theme.dart';
 import 'package:flutter_application_3_11/data/models/task.dart';
 import 'package:flutter_application_3_11/ui/widgets/choice_chip_group.dart';
+import 'package:flutter_application_3_11/core/theme/app_gradients.dart';
+import 'package:flutter_application_3_11/ui/widgets/gradient_segmented.dart';
 import 'package:flutter_application_3_11/ui/widgets/header_icon_button.dart';
 import 'package:flutter_application_3_11/ui/widgets/priority_indicator.dart';
 import 'package:flutter_application_3_11/ui/widgets/status_chip.dart';
@@ -86,4 +88,43 @@ void main() {
       );
     }
   });
+
+  testWidgets(
+    'GradientSegmented paints the gradient on the selected one only',
+    (tester) async {
+      String? picked;
+      await pump(
+        tester,
+        GradientSegmented<String>(
+          segments: const [
+            GradientSegment(value: 'a', label: 'Alpha', icon: Icons.add),
+            GradientSegment(value: 'b', label: 'Beta', icon: Icons.remove),
+          ],
+          selected: 'a',
+          onChanged: (v) => picked = v,
+        ),
+      );
+
+      int gradients() => tester
+          .widgetList<Ink>(find.byType(Ink))
+          .where((i) => (i.decoration as BoxDecoration).gradient != null)
+          .length;
+      expect(gradients(), 1);
+      expect(
+        tester
+            .widget<Ink>(
+              find.ancestor(of: find.text('Alpha'), matching: find.byType(Ink)),
+            )
+            .decoration,
+        isA<BoxDecoration>().having(
+          (d) => d.gradient,
+          'gradient',
+          AppGradients.brand,
+        ),
+      );
+
+      await tester.tap(find.text('Beta'));
+      expect(picked, 'b');
+    },
+  );
 }

@@ -90,10 +90,10 @@ abstract final class AppTheme {
         backgroundColor: scheme.surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        indicatorColor: scheme.primary,
+        // The selected tab draws its own gradient pill (see HomeShell).
+        indicatorColor: Colors.transparent,
         indicatorShape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: scheme.onSurface.withValues(alpha: 0.2)),
         ),
         iconTheme: WidgetStatePropertyAll(
           IconThemeData(color: scheme.onSurface, size: 22),

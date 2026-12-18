@@ -7,6 +7,7 @@ import 'package:flutter_application_3_11/providers/repository_providers.dart';
 import 'package:flutter_application_3_11/providers/tasks_provider.dart';
 import 'package:flutter_application_3_11/ui/board/kanban_board.dart';
 import 'package:flutter_application_3_11/ui/board/kanban_rows.dart';
+import 'package:flutter_application_3_11/ui/widgets/gradient_segmented.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -53,8 +54,8 @@ void main() {
     );
   });
 
-  SegmentedButton<T> segmented<T>(WidgetTester tester) =>
-      tester.widget<SegmentedButton<T>>(find.byType(SegmentedButton<T>));
+  GradientSegmented<T> segmented<T>(WidgetTester tester) =>
+      tester.widget<GradientSegmented<T>>(find.byType(GradientSegmented<T>));
 
   testWidgets('switches are shown directly on the Settings screen', (
     tester,
@@ -67,8 +68,8 @@ void main() {
       expect(find.text(label), findsOneWidget, reason: label);
     }
     expect(find.byType(Dialog), findsNothing);
-    expect(segmented<ThemeMode>(tester).selected, {ThemeMode.system});
-    expect(segmented<BoardLayout>(tester).selected, {BoardLayout.rows});
+    expect(segmented<ThemeMode>(tester).selected, ThemeMode.system);
+    expect(segmented<BoardLayout>(tester).selected, BoardLayout.rows);
     expect(
       find.text('Follows your phone\'s light or dark setting.'),
       findsOneWidget,
@@ -94,7 +95,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(appThemeMode(tester), ThemeMode.dark);
-    expect(segmented<ThemeMode>(tester).selected, {ThemeMode.dark});
+    expect(segmented<ThemeMode>(tester).selected, ThemeMode.dark);
     expect(find.text('Always dark.'), findsOneWidget);
     expect(SettingsRepository(boxes.settings).load().themeMode, ThemeMode.dark);
 
@@ -161,7 +162,7 @@ void main() {
     await tester.tap(find.text('Columns'));
     await tester.pumpAndSettle();
 
-    expect(segmented<BoardLayout>(tester).selected, {BoardLayout.columns});
+    expect(segmented<BoardLayout>(tester).selected, BoardLayout.columns);
     expect(
       SettingsRepository(boxes.settings).load().boardLayout,
       BoardLayout.columns,
