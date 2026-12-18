@@ -91,12 +91,15 @@ List<Task> tasksToMerge({
 }
 
 /// Merge keeps the current theme and adds any categories/labels from the
-/// backup that aren't there yet (case-insensitive).
+/// backup that aren't there yet (case-insensitive), with their colors.
 AppSettings mergeSettings(AppSettings current, AppSettings? incoming) {
   if (incoming == null) return current;
   return current.copyWith(
     categories: _union(current.categories, incoming.categories),
     labels: _union(current.labels, incoming.labels),
+    // Colors already chosen here win over the backup's.
+    categoryColors: {...incoming.categoryColors, ...current.categoryColors},
+    labelColors: {...incoming.labelColors, ...current.labelColors},
   );
 }
 

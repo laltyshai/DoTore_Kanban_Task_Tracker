@@ -7,6 +7,7 @@ import '../../providers/repository_providers.dart';
 import '../../providers/task_editor_provider.dart';
 import '../task/task_editor_screen.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/header_icon_button.dart';
 import '../widgets/random_pick_dialog.dart';
 import 'idea_card.dart';
 import 'idea_edit_dialog.dart';
@@ -27,7 +28,7 @@ class MessyCanScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Messy Can'),
         actions: [
-          IconButton(
+          HeaderIconButton(
             tooltip: 'Draw a random idea',
             icon: const Icon(Icons.casino_outlined),
             onPressed: ideas.isEmpty ? null : () => _draw(context, ref),
