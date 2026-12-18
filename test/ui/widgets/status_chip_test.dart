@@ -3,6 +3,7 @@ import 'package:flutter_application_3_11/core/theme/app_theme.dart';
 import 'package:flutter_application_3_11/data/models/task.dart';
 import 'package:flutter_application_3_11/ui/widgets/choice_chip_group.dart';
 import 'package:flutter_application_3_11/core/theme/app_gradients.dart';
+import 'package:flutter_application_3_11/ui/widgets/due_date_field.dart';
 import 'package:flutter_application_3_11/ui/widgets/gradient_segmented.dart';
 import 'package:flutter_application_3_11/ui/widgets/header_icon_button.dart';
 import 'package:flutter_application_3_11/ui/widgets/priority_indicator.dart';
@@ -127,4 +128,26 @@ void main() {
       expect(picked, 'b');
     },
   );
+
+  testWidgets('DueDateField opens our calendar and returns the picked day', (
+    tester,
+  ) async {
+    final now = DateTime(2026, 11, 5, 9);
+    DateTime? changed;
+    await pump(
+      tester,
+      DueDateField(dueDate: null, now: now, onChanged: (d) => changed = d),
+    );
+    expect(find.text('No due date'), findsOneWidget);
+
+    await tester.tap(find.text('No due date'));
+    await tester.pumpAndSettle();
+    expect(find.text('Due date'), findsOneWidget);
+
+    await tester.tap(find.text('12'));
+    await tester.pump();
+    await tester.tap(find.text('Select'));
+    await tester.pumpAndSettle();
+    expect(changed, DateTime(2026, 11, 12));
+  });
 }

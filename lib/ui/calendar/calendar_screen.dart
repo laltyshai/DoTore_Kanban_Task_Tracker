@@ -10,7 +10,7 @@ import '../task/task_editor_screen.dart';
 import '../widgets/header_icon_button.dart';
 import 'agenda_list.dart';
 import 'quick_add_bar.dart';
-import 'task_calendar.dart';
+import '../widgets/task_calendar.dart';
 
 /// Day-by-day agenda: calendar on top, tasks due on the selected day below,
 /// and a quick-add bar for that day at the bottom.

@@ -53,7 +53,7 @@ class TaskCalendar extends StatelessWidget {
       calendarFormat: format,
       availableCalendarFormats: {format: span.label},
       startingDayOfWeek: StartingDayOfWeek.monday,
-      rowHeight: 44,
+      rowHeight: 50,
       selectedDayPredicate: (d) => isSameDay(d, selectedDay),
       // One marker per day is enough: the count is shown in the agenda.
       eventLoader: (d) => taskCountOf(_local(d)) > 0 ? const [1] : const [],
@@ -91,7 +91,7 @@ class TaskCalendar extends StatelessWidget {
       ),
       calendarStyle: CalendarStyle(
         outsideDaysVisible: false,
-        cellMargin: const EdgeInsets.all(4),
+        cellMargin: const EdgeInsets.all(8),
         defaultTextStyle: const TextStyle(fontWeight: FontWeight.w700),
         weekendTextStyle: const TextStyle(fontWeight: FontWeight.w700),
         markerDecoration: BoxDecoration(
