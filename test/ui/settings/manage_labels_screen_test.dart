@@ -113,6 +113,8 @@ void main() {
         matching: find.byType(Container),
       ),
     );
-    expect((pill.decoration! as BoxDecoration).color, const Color(0xFF0075CA));
+    final decoration = pill.decoration! as BoxDecoration;
+    expect(decoration.color, const Color(0xFF0075CA).withValues(alpha: 0.8));
+    expect((decoration.border! as Border).top.color, const Color(0xFF0075CA));
   });
 }

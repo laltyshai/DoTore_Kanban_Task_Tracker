@@ -87,9 +87,9 @@ class _ColoredLabelChip extends StatelessWidget {
     final onColor = LabelColors.onColor(color);
     return InputChip(
       label: Text(label),
-      labelStyle: TextStyle(color: onColor, fontWeight: FontWeight.w600),
-      backgroundColor: color,
-      side: BorderSide.none,
+      labelStyle: TextStyle(color: onColor, fontWeight: FontWeight.w800),
+      backgroundColor: color.withValues(alpha: 0.8),
+      side: BorderSide(color: color),
       deleteIconColor: onColor,
       onDeleted: onDeleted,
       deleteButtonTooltipMessage: 'Remove $label',

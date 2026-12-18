@@ -166,6 +166,8 @@ void main() {
         matching: find.byType(Container),
       ),
     );
-    expect((pill.decoration! as BoxDecoration).color, LabelColors.of('urgent'));
+    final decoration = pill.decoration! as BoxDecoration;
+    expect(decoration.color, LabelColors.of('urgent').withValues(alpha: 0.8));
+    expect((decoration.border! as Border).top.color, LabelColors.of('urgent'));
   });
 }
