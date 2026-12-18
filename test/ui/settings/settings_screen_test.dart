@@ -116,6 +116,8 @@ void main() {
     await pumpApp(tester);
     await openSettings(tester);
 
+    // The tile is built lazily, below the fold on the 800x600 test screen.
+    await tester.scrollUntilVisible(find.text('Backup & restore'), 100);
     await tester.tap(find.text('Backup & restore'));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'Backup'), findsOneWidget);
@@ -124,6 +126,24 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'Settings'), findsOneWidget);
+  });
+
+  testWidgets('Categories and Labels rows open their manage screens', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await openSettings(tester);
+
+    await tester.tap(find.text('Categories'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'Categories'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('Labels'), 100);
+    await tester.tap(find.text('Labels'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'Labels'), findsOneWidget);
   });
 
   testWidgets('board layout switch changes the board and is saved', (
