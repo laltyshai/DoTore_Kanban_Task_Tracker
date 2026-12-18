@@ -25,7 +25,9 @@ Future<A?> showRandomPickDialog<A>(
   builder: (context) => AlertDialog(
     icon: const Icon(Icons.casino_outlined),
     title: Text(title, textAlign: TextAlign.center),
-    content: child,
+    // The scroll view gives [child] unbounded height, so a card whose Column
+    // fills its parent shrinks to its own content instead of the dialog's max.
+    content: SingleChildScrollView(child: child),
     actionsAlignment: MainAxisAlignment.center,
     actionsOverflowAlignment: OverflowBarAlignment.center,
     actions: [
