@@ -1,0 +1,89 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application_3_11/core/theme/app_theme.dart';
+import 'package:flutter_application_3_11/data/models/task.dart';
+import 'package:flutter_application_3_11/ui/widgets/choice_chip_group.dart';
+import 'package:flutter_application_3_11/ui/widgets/header_icon_button.dart';
+import 'package:flutter_application_3_11/ui/widgets/priority_indicator.dart';
+import 'package:flutter_application_3_11/ui/widgets/status_chip.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  Future<void> pump(WidgetTester tester, Widget child) => tester.pumpWidget(
+    MaterialApp(
+      theme: AppTheme.light(),
+      home: Scaffold(body: Center(child: child)),
+    ),
+  );
+
+  testWidgets('StatusChip shows the status label', (tester) async {
+    for (final status in TaskStatus.boardColumns) {
+      await pump(tester, StatusChip(status: status));
+      expect(find.text(status.label), findsOneWidget);
+    }
+  });
+
+  testWidgets('HeaderIconButton calls back and is disabled when null', (
+    tester,
+  ) async {
+    var taps = 0;
+    await pump(
+      tester,
+      HeaderIconButton(
+        icon: const Icon(Icons.add),
+        tooltip: 'Add',
+        onPressed: () => taps++,
+      ),
+    );
+    await tester.tap(find.byTooltip('Add'));
+    expect(taps, 1);
+
+    await pump(
+      tester,
+      const HeaderIconButton(
+        icon: Icon(Icons.add),
+        tooltip: 'Add',
+        onPressed: null,
+      ),
+    );
+    await tester.tap(find.byTooltip('Add'));
+    expect(taps, 1);
+  });
+
+  testWidgets('PriorityIndicator pill shows the priority name', (tester) async {
+    await pump(
+      tester,
+      const PriorityIndicator(priority: TaskPriority.high, showLabel: true),
+    );
+    expect(find.text('High'), findsOneWidget);
+  });
+
+  testWidgets('selected choice chip keeps ink text on pastel blue', (
+    tester,
+  ) async {
+    for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: theme,
+          home: Scaffold(
+            body: ChoiceChipGroup<String>(
+              options: const ['a', 'b'],
+              selected: 'a',
+              labelOf: (o) => o,
+              onSelected: (_) {},
+            ),
+          ),
+        ),
+      );
+      final text = tester.widget<RichText>(
+        find.descendant(
+          of: find.byType(ChoiceChip).first,
+          matching: find.byType(RichText),
+        ),
+      );
+      expect(
+        text.text.style?.color ?? const Color(0xFF000000),
+        theme.colorScheme.onPrimary,
+      );
+    }
+  });
+}
