@@ -18,6 +18,7 @@ class TaskCard extends StatelessWidget {
     this.onTap,
     this.onLongPress,
     this.onDoneChanged,
+    this.showStatus = true,
   });
 
   final Task task;
@@ -30,6 +31,10 @@ class TaskCard extends StatelessWidget {
   /// Called with `true` when the checkbox is ticked, `false` when cleared.
   /// No checkbox is shown when this is null (e.g. in the random-pick dialog).
   final ValueChanged<bool>? onDoneChanged;
+
+  /// Shows the status chip; the board hides it because the status is already
+  /// the section the card sits in.
+  final bool showStatus;
 
   @override
   Widget build(BuildContext context) {
@@ -121,8 +126,10 @@ class TaskCard extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        StatusChip(status: task.status),
+                        if (showStatus) ...[
+                          const SizedBox(width: 8),
+                          StatusChip(status: task.status),
+                        ],
                       ],
                     ),
                   ],

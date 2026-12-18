@@ -138,6 +138,7 @@ class DraggableTaskCard extends StatelessWidget {
     final card = TaskCard(
       task: task,
       now: now,
+      showStatus: false,
       onTap: () => onOpen(task),
       onDoneChanged: onDone == null ? null : (done) => onDone(task, done),
     );

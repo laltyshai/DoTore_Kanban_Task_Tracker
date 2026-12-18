@@ -5,6 +5,7 @@ import 'package:flutter_application_3_11/data/models/task.dart';
 import 'package:flutter_application_3_11/core/theme/label_colors.dart';
 import 'package:flutter_application_3_11/ui/widgets/label_chip.dart';
 import 'package:flutter_application_3_11/ui/widgets/priority_indicator.dart';
+import 'package:flutter_application_3_11/ui/widgets/status_chip.dart';
 import 'package:flutter_application_3_11/ui/widgets/task_card.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -34,6 +35,7 @@ void main() {
     Task t, {
     VoidCallback? onTap,
     ValueChanged<bool>? onDoneChanged,
+    bool showStatus = true,
   }) => tester.pumpWidget(
     MaterialApp(
       theme: AppTheme.light(),
@@ -43,6 +45,7 @@ void main() {
           now: now,
           onTap: onTap,
           onDoneChanged: onDoneChanged,
+          showStatus: showStatus,
         ),
       ),
     ),
@@ -169,5 +172,15 @@ void main() {
     final decoration = pill.decoration! as BoxDecoration;
     expect(decoration.color, LabelColors.of('urgent').withValues(alpha: 0.8));
     expect((decoration.border! as Border).top.color, LabelColors.of('urgent'));
+  });
+
+  testWidgets('status chip can be hidden (the board shows it as a section)', (
+    tester,
+  ) async {
+    await pumpCard(tester, task());
+    expect(find.byType(StatusChip), findsOneWidget);
+
+    await pumpCard(tester, task(), showStatus: false);
+    expect(find.byType(StatusChip), findsNothing);
   });
 }
