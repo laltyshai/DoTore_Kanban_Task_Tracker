@@ -5,6 +5,7 @@ import '../../providers/messy_can_provider.dart';
 import '../widgets/choice_chip_group.dart';
 import '../widgets/due_date_field.dart';
 import '../widgets/priority_indicator.dart';
+import '../widgets/gradient_button.dart';
 
 /// Bottom sheet to choose where a promoted idea lands: column, priority and
 /// due date. Resolves to the [Promotion], or `null` when dismissed.
@@ -88,10 +89,10 @@ class _PromoteSheetState extends State<PromoteSheet> {
             const SizedBox(height: 16),
             Align(
               alignment: Alignment.centerRight,
-              child: FilledButton.icon(
-                onPressed: () => Navigator.pop(context, _choice),
+              child: GradientButton(
+                label: 'Promote',
                 icon: const Icon(Icons.rocket_launch_outlined),
-                label: const Text('Promote'),
+                onPressed: () => Navigator.pop(context, _choice),
               ),
             ),
           ],

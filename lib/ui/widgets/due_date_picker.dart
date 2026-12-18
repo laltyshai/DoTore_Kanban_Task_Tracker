@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/utils/date_utils.dart';
 import '../../providers/calendar_provider.dart';
 import 'task_calendar.dart';
+import 'gradient_button.dart';
 
 /// Opens the app's own date picker (the same calendar as the Calendar tab).
 /// Returns the chosen day at local midnight, or null if cancelled.
@@ -75,9 +76,9 @@ class _DueDatePickerDialogState extends State<_DueDatePickerDialog> {
                   child: const Text('Cancel'),
                 ),
                 const SizedBox(width: 8),
-                FilledButton(
+                GradientButton(
+                  label: 'Select',
                   onPressed: () => Navigator.pop(context, _selected),
-                  child: const Text('Select'),
                 ),
               ],
             ),

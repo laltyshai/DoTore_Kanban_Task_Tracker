@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../widgets/gradient_button.dart';
 import '../../data/models/task.dart';
 import '../../providers/repository_providers.dart';
 import '../../providers/settings_provider.dart';
@@ -93,9 +94,9 @@ class TaskEditorScreen extends ConsumerWidget {
               ),
             Padding(
               padding: const EdgeInsets.only(right: 8),
-              child: FilledButton(
+              child: GradientButton(
+                label: 'Save',
                 onPressed: editor.canSave ? save : null,
-                child: const Text('Save'),
               ),
             ),
           ],

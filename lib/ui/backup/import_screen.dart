@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/services/backup_merge.dart';
 import '../../providers/backup_provider.dart';
 import '../widgets/confirm_dialog.dart';
+import '../widgets/gradient_button.dart';
 
 /// Paste or pick a backup → check it → preview → Restore or Merge.
 /// Stateful only to own the paste field's text controller.
@@ -95,9 +96,9 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                 label: const Text('Pick file'),
               ),
               const Spacer(),
-              FilledButton(
+              GradientButton(
+                label: 'Check',
                 onPressed: state.busy ? null : () => _notifier.load(_text.text),
-                child: const Text('Check'),
               ),
             ],
           ),
@@ -208,9 +209,9 @@ class _PreviewCard extends StatelessWidget {
                   child: Text(ImportMode.restore.label),
                 ),
                 const Spacer(),
-                FilledButton(
+                GradientButton(
+                  label: ImportMode.merge.label,
                   onPressed: enabled ? onMerge : null,
-                  child: Text(ImportMode.merge.label),
                 ),
               ],
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../data/models/task.dart';
+import '../widgets/gradient_button.dart';
 
 /// Quick edit of an idea's title and note. Resolves to the new values, or
 /// `null` when cancelled.
@@ -63,14 +64,14 @@ class _IdeaEditDialogState extends State<_IdeaEditDialog> {
         ),
         ListenableBuilder(
           listenable: _title,
-          builder: (context, _) => FilledButton(
+          builder: (context, _) => GradientButton(
+            label: 'Save',
             onPressed: _title.text.trim().isEmpty
                 ? null
                 : () => Navigator.pop(context, (
                     title: _title.text,
                     note: _note.text,
                   )),
-            child: const Text('Save'),
           ),
         ),
       ],

@@ -8,6 +8,7 @@ import '../widgets/choice_chip_group.dart';
 import '../widgets/label_chip.dart';
 import '../widgets/multi_choice_chip_group.dart';
 import '../widgets/priority_indicator.dart';
+import '../widgets/gradient_button.dart';
 
 /// Bottom sheet to choose sort order and filter by priority, category and
 /// label. Changes apply to the board immediately.
@@ -109,9 +110,9 @@ class FilterSortSheet extends ConsumerWidget {
                     child: const Text('Clear filters'),
                   ),
                   const Spacer(),
-                  FilledButton(
+                  GradientButton(
+                    label: 'Done',
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Done'),
                   ),
                 ],
               ),

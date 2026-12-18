@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/services/backup_codec.dart';
 import '../../providers/backup_provider.dart';
 import 'import_screen.dart';
+import '../widgets/gradient_button.dart';
 
 /// Export (save or share as JSON/CSV) and the entry point to import.
 /// Stateful only for the selected export format (local, visual state).
@@ -90,15 +91,15 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                     icon: const Icon(Icons.save_alt),
                     label: const Text('Save to device'),
                   ),
-                  FilledButton.icon(
+                  GradientButton(
+                    label: 'Share',
+                    icon: const Icon(Icons.share_outlined),
                     onPressed: busy
                         ? null
                         : () => _run(() async {
                             await export.share(_format);
                             return null;
                           }),
-                    icon: const Icon(Icons.share_outlined),
-                    label: const Text('Share'),
                   ),
                 ],
               ),

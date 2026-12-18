@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'gradient_button.dart';
+
 /// One button in [showRandomPickDialog]; [value] is returned when tapped.
 class PickAction<A> {
   const PickAction(this.value, this.label, {this.primary = false});
@@ -29,9 +31,9 @@ Future<A?> showRandomPickDialog<A>(
     actions: [
       for (final action in actions)
         action.primary
-            ? FilledButton(
+            ? GradientButton(
+                label: action.label,
                 onPressed: () => Navigator.pop(context, action.value),
-                child: Text(action.label),
               )
             : TextButton(
                 onPressed: () => Navigator.pop(context, action.value),
