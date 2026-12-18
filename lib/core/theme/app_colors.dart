@@ -1,28 +1,38 @@
 import 'package:flutter/material.dart';
 
-/// Brand palette from the README.
+/// Brand palette from the StudioFlow design: pastel blue + pastel pink on a
+/// cool off-white, with crisp near-black ink.
 abstract final class AppColors {
-  // Primary accent: soft pastel pink.
-  static const pink = Color(0xFFF4C2C2);
-  static const pinkStrong = Color(0xFFFFB7B2);
+  // Pastel pink: soft fill / strong (mid) fill.
+  static const pink = Color(0xFFFCE7F3);
+  static const pinkStrong = Color(0xFFFBCFE8);
 
-  // Secondary accent: soft pastel blue.
-  static const blue = Color(0xFFAEC6CF);
-  static const blueStrong = Color(0xFFB3C5FF);
+  // Pastel blue: soft fill / strong (mid) fill.
+  static const blue = Color(0xFFE0F2FE);
+  static const blueStrong = Color(0xFFBAE6FD);
+
+  // "Done" fill (emerald-100).
+  static const mint = Color(0xFFD1FAE5);
 
   // Backgrounds.
-  static const offWhite = Color(0xFFF8F9FA);
-  static const darkBackground = Color(0xFF1E1E24);
-  static const darkSurface = Color(0xFF2A2A32);
+  static const offWhite = Color(0xFFF4F8FB);
+  static const darkBackground = Color(0xFF0B1120);
+  static const darkSurface = Color(0xFF0F172A);
 
   // Text & borders.
-  static const charcoal = Color(0xFF1A1A1A);
+  static const charcoal = Color(0xFF0B0F19);
   static const white = Color(0xFFFFFFFF);
+  static const mutedText = Color(0xFF334155);
+  static const border = Color(0xFFCBD5E1);
+  static const darkBorder = Color(0xFF1E293B);
 
-  // Priority indicators.
-  static const priorityHigh = Color(0xFFE57373);
-  static const priorityMedium = Color(0xFFFFCC80);
-  static const priorityLow = Color(0xFFA5D6A7);
+  // Alert / overdue text.
+  static const alert = Color(0xFFE11D48);
+
+  // Priority icon tints.
+  static const priorityHigh = Color(0xFFE11D48);
+  static const priorityMedium = Color(0xFF0369A1);
+  static const priorityLow = Color(0xFF475569);
 
   // Label colors (GitHub-style). A label always gets the same one, picked
   // from its name by [LabelColors.of].

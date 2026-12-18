@@ -44,7 +44,7 @@ lib/
   main.dart                     # init Hive, ProviderScope, runApp
   app.dart                      # MaterialApp, theme, bottom navigation shell
   core/
-    theme/app_colors.dart       # Todore palette: pastel pink #FFD9E8 / blue #BCD8FF on #F7F9FD, near-black text
+    theme/app_colors.dart       # StudioFlow palette: pastel blue #BAE6FD / pink #FBCFE8 on #F4F8FB, ink #0B0F19
     theme/app_theme.dart        # light + dark ThemeData, Plus Jakarta Sans
     utils/random_picker.dart    # shared random selection helper
   data/
