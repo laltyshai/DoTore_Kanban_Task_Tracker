@@ -83,6 +83,7 @@ void main() {
 
     final checkbox = find.byType(Checkbox);
     await tester.ensureVisible(checkbox);
+    await tester.pumpAndSettle();
     await tester.tap(checkbox);
     await tester.pumpAndSettle();
 

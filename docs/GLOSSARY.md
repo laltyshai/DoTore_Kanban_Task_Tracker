@@ -65,6 +65,18 @@ Terms used in this codebase and in explanations. Each entry points to real code.
 | **Agenda** | The list of tasks due on the selected day. | `selectedDayTasksProvider`, `AgendaList` |
 | **`select`** | `ref.watch(p.select((s) => s.x))` redraws/recomputes only when that one field changes. | `selectedDayTasksProvider` watches only `selectedDay` |
 
+## Habits
+
+| Term | Meaning | In code |
+|---|---|---|
+| **Done day** | A calendar day on which a habit was checked, kept as local midnight. | `doneDays` in `lib/core/utils/streaks.dart` |
+| **Current streak** | Done days in a row up to today. While today isn't checked yet, the run ending yesterday still counts. | `Streaks.current` |
+| **Best streak** | The longest run of consecutive done days ever. | `Streaks.best` |
+| **Completion rate** | Share (0 to 1) of the last 30 days that were done; a newer habit counts only from its first day. | `Streaks.completionRate` |
+| **Day grid** | Which day goes in which square: one column per week, Monday on top, newest week last. Future days are `null` (blank). | `HabitGrid` in `lib/core/utils/habit_grid.dart` |
+| **Month span** | The neighboring week columns that share one month label. A week belongs to the month of its Monday. | `MonthSpan` |
+| **Day key** | A day saved as text, like `2026-12-25`, with no time or time zone, so it means the same day everywhere. | `AppDates.dayKey`, `AppDates.parseDayKey` |
+
 ## Messy Can
 
 | Term | Meaning | In code |

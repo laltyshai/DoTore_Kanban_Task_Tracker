@@ -16,8 +16,48 @@ abstract final class AppDates {
       a.year == b.year && a.month == b.month && a.day == b.day;
 
   /// Whole days from [now]'s day to [d]'s day (negative = in the past).
-  static int daysFrom(DateTime now, DateTime d) =>
-      dayOf(d).difference(dayOf(now)).inDays;
+  ///
+  /// Counted in UTC, where every day has 24 hours. Between local midnights a
+  /// day can last 23 hours when clocks change, which `inDays` rounds to 0.
+  static int daysFrom(DateTime now, DateTime d) => DateTime.utc(
+    d.year,
+    d.month,
+    d.day,
+  ).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
+
+  /// Local midnight [days] calendar days after [d]'s day (negative = before).
+  /// Use this instead of adding a `Duration`, which drifts off midnight when
+  /// clocks change.
+  static DateTime addDays(DateTime d, int days) =>
+      DateTime(d.year, d.month, d.day + days);
+
+  /// Monday of the week [d] is in.
+  static DateTime mondayOf(DateTime d) =>
+      addDays(d, DateTime.monday - d.weekday);
+
+  /// Storage form of [d]'s day, e.g. "2026-12-25": no time, no time zone.
+  static String dayKey(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-'
+      '${d.month.toString().padLeft(2, '0')}-'
+      '${d.day.toString().padLeft(2, '0')}';
+
+  /// Local midnight for a [dayKey]. Throws [FormatException] for anything
+  /// else, including days that don't exist ("2026-02-30").
+  static DateTime parseDayKey(String key) {
+    final match = _dayKeyPattern.firstMatch(key);
+    if (match != null) {
+      final day = DateTime(
+        int.parse(match[1]!),
+        int.parse(match[2]!),
+        int.parse(match[3]!),
+      );
+      // DateTime rolls Feb 30 over to Mar 2, so compare it back.
+      if (dayKey(day) == key) return day;
+    }
+    throw FormatException('Not a day (expected yyyy-MM-dd): "$key"');
+  }
+
+  static final _dayKeyPattern = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$');
 
   /// True when [due] is on a day before [now]'s day.
   static bool isOverdue(DateTime due, DateTime now) => daysFrom(now, due) < 0;
