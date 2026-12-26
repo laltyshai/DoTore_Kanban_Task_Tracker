@@ -73,17 +73,22 @@ void main() {
     await tester.tap(find.text('CSV'));
     await tester.pumpAndSettle();
     expect(find.text(BackupFormat.csv.description), findsOneWidget);
-    await tapVisible(tester, find.text('Save to device'));
-    expect(
-      find.text('Saved to /docs/task_tracker_2026-11-05_0900.csv'),
-      findsOneWidget,
-    );
+    await tapVisible(tester, find.text('Save file'));
+    expect(find.text('Saved task_tracker_2026-11-05_0900.csv'), findsOneWidget);
     expect(store.files.values.single, contains('One'));
 
     await tester.tap(find.text('JSON'));
     await tester.pumpAndSettle();
     await tapVisible(tester, find.text('Share'));
     expect(sharer.shared.single.mimeType, 'application/json');
+  });
+
+  testWidgets('export: cancelling the save shows no message', (tester) async {
+    store.cancel = true;
+    await pumpBackup(tester);
+    await tapVisible(tester, find.text('Save file'));
+
+    expect(find.byType(SnackBar), findsNothing);
   });
 
   testWidgets('import: bad paste shows an error', (tester) async {

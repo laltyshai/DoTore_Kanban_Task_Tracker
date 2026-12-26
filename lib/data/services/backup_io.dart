@@ -9,14 +9,20 @@ import 'package:share_plus/share_plus.dart';
 /// interfaces so tests can pass fakes.
 
 abstract interface class BackupFileStore {
-  /// Writes [content] to a file named [fileName]; returns its full path.
-  Future<String> save(String fileName, String content);
+  /// Lets the user save [content] as a normal file they can open later,
+  /// suggesting [fileName]. Returns `false` when cancelled.
+  Future<bool> save(
+    String fileName,
+    String content, {
+    required String mimeType,
+  });
 }
 
 abstract interface class BackupSharer {
-  /// Opens the system share sheet for the file at [path].
-  Future<void> shareFile(
-    String path, {
+  /// Opens the system share sheet for a file named [fileName].
+  Future<void> share(
+    String fileName,
+    String content, {
     required String mimeType,
     required String subject,
   });
@@ -28,34 +34,54 @@ abstract interface class BackupFilePicker {
   Future<String?> pickText();
 }
 
-/// Saves into the app's documents directory.
-class DocumentsBackupFileStore implements BackupFileStore {
-  const DocumentsBackupFileStore();
+/// System "Save as" window via `file_picker`, opened in Downloads. The file
+/// belongs to the user: file managers show it, and it stays when the app is
+/// removed (unlike the app's own folder). Needs no storage permission.
+class SystemBackupFileStore implements BackupFileStore {
+  const SystemBackupFileStore();
+
+  static const _androidDownloads =
+      'content://com.android.externalstorage.documents/document/'
+      'primary%3ADownload';
 
   @override
-  Future<String> save(String fileName, String content) async {
-    final dir = await getApplicationDocumentsDirectory();
-    final file = File('${dir.path}${Platform.pathSeparator}$fileName');
-    await file.writeAsString(content, flush: true);
-    return file.path;
+  Future<bool> save(
+    String fileName,
+    String content, {
+    required String mimeType,
+  }) async {
+    final saved = await FilePicker.saveFile(
+      fileName: fileName,
+      bytes: utf8.encode(content),
+      mimeType: mimeType,
+      initialDirectory: Platform.isAndroid ? _androidDownloads : null,
+    );
+    return saved != null;
   }
 }
 
-/// Android share intent via `share_plus`.
+/// Android share intent via `share_plus`. The other app reads the file from
+/// a temporary copy, which the system may clean up later.
 class SystemBackupSharer implements BackupSharer {
   const SystemBackupSharer();
 
   @override
-  Future<void> shareFile(
-    String path, {
+  Future<void> share(
+    String fileName,
+    String content, {
     required String mimeType,
     required String subject,
-  }) => SharePlus.instance.share(
-    ShareParams(
-      files: [XFile(path, mimeType: mimeType)],
-      subject: subject,
-    ),
-  );
+  }) async {
+    final dir = await getTemporaryDirectory();
+    final file = File('${dir.path}${Platform.pathSeparator}$fileName');
+    await file.writeAsString(content, flush: true);
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(file.path, mimeType: mimeType)],
+        subject: subject,
+      ),
+    );
+  }
 }
 
 /// System file picker via `file_picker`.

@@ -1,27 +1,34 @@
 import 'package:flutter_application_3_11/data/services/backup_io.dart';
 
-/// Keeps "saved" files in memory.
+/// Keeps "saved" files in memory, by name. With [cancel] set, acts as if the
+/// user closed the save window.
 class FakeBackupFileStore implements BackupFileStore {
   final files = <String, String>{};
+  bool cancel = false;
 
   @override
-  Future<String> save(String fileName, String content) async {
-    final path = '/docs/$fileName';
-    files[path] = content;
-    return path;
+  Future<bool> save(
+    String fileName,
+    String content, {
+    required String mimeType,
+  }) async {
+    if (!cancel) files[fileName] = content;
+    return !cancel;
   }
 }
 
 /// Records share requests instead of opening the share sheet.
 class FakeBackupSharer implements BackupSharer {
-  final shared = <({String path, String mimeType})>[];
+  final shared = <({String fileName, String content, String mimeType})>[];
 
   @override
-  Future<void> shareFile(
-    String path, {
+  Future<void> share(
+    String fileName,
+    String content, {
     required String mimeType,
     required String subject,
-  }) async => shared.add((path: path, mimeType: mimeType));
+  }) async =>
+      shared.add((fileName: fileName, content: content, mimeType: mimeType));
 }
 
 /// Returns [text] as if the user picked a file (null = cancelled).

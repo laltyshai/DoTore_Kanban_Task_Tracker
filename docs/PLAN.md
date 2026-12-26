@@ -27,7 +27,7 @@ No backend. All data lives in a local database.
 | IDs | `uuid` | README requires UUID ids |
 | Calendar | `table_calendar` | Ready-made month/week strip with day selection |
 | Drag & drop | Built-in `LongPressDraggable` + `DragTarget` on a horizontal `PageView` of columns | Covers both "drag-and-drop" and "horizontal swipe" without extra packages |
-| Export / share | `path_provider`, `share_plus` | Write file locally, then Android Share Intent |
+| Export / share | `file_picker`, `share_plus`, `path_provider` | System "Save as" window (opens in Downloads), or Android Share Intent with a temporary copy |
 | Import | `file_picker` + a paste text field | README asks for both |
 | CSV | `csv` | Parse/serialize CSV reliably (quotes, commas in text) |
 | Dates | `intl` | Formatting due dates and headers |
@@ -197,7 +197,7 @@ Each phase ends with the app building and running on an Android emulator, plus i
   ```
 - [x] CSV export (`CsvBackupCodec`): one row per task; `labels` joined with `|`, `subtasks` as an embedded JSON string column. No settings in CSV.
 - [x] Formats are `BackupFormat` entries, each with its own `BackupCodec` (new format = new entry + codec).
-- [x] Export screen: choose JSON or CSV → write to app documents dir (`DocumentsBackupFileStore`) → *Share* via `share_plus` (`SystemBackupSharer`).
+- [x] Export screen: choose JSON or CSV → *Save file* where the user picks, Downloads by default (`SystemBackupFileStore`), or *Share* via `share_plus` (`SystemBackupSharer`). Never the app's own folder: users can't open it and it is deleted with the app.
 - [x] Import screen: paste text area **or** file picker (`.json`, `.csv`) → format auto-detected → parse + validate → preview ("12 tasks, 3 new, 9 existing") → choose:
   - **Restore** (asks to confirm): clear and replace everything, including settings when the backup has them.
   - **Merge**: upsert by `id`, keep the newer `updatedAt` on conflict (ties keep local); categories/labels are unioned, theme kept.

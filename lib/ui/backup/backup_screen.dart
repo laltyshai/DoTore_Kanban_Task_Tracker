@@ -50,8 +50,8 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Your data stays on this device. Export a copy to keep it safe '
-            'or move it to another phone.',
+            'Your data is only on this device, and removing the app deletes '
+            'it. Save a copy to keep it safe or move it to another phone.',
             style: theme.textTheme.bodyMedium,
           ),
           const SizedBox(height: 16),
@@ -85,11 +85,11 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                     onPressed: busy
                         ? null
                         : () => _run(() async {
-                            final path = await export.save(_format);
-                            return 'Saved to $path';
+                            final name = await export.save(_format);
+                            return name == null ? null : 'Saved $name';
                           }),
                     icon: const Icon(Icons.save_alt),
-                    label: const Text('Save to device'),
+                    label: const Text('Save file'),
                   ),
                   GradientButton(
                     label: 'Share',

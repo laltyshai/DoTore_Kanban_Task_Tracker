@@ -62,9 +62,9 @@ The app theme sets it as the default font for the whole `MaterialApp` with
 | `uuid` | Task and subtask ids |
 | `table_calendar` | Calendar day-by-day view |
 | `intl` | Date formatting |
-| `path_provider` | Where export files are written |
+| `path_provider` | Temporary folder for files being shared |
 | `share_plus` | Sharing backups via the Android Share sheet |
-| `file_picker` | Picking a backup file to import |
+| `file_picker` | Saving a backup file and picking one to import |
 | `csv` | CSV export/import |
 
 Install them:

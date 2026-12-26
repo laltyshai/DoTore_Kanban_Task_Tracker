@@ -69,19 +69,36 @@ void main() {
     expect(container.read(backupSummaryProvider), (tasks: 1, ideas: 1));
   });
 
-  test('save writes a named file; share shares it', () async {
+  test('save writes a named file; share only shares', () async {
     await seed();
-    final path = await container
+    final name = await container
         .read(exportProvider.notifier)
         .save(BackupFormat.json);
-    expect(path, '/docs/task_tracker_2026-11-05_0900.json');
-    expect(container.read(exportProvider).value, path);
+    expect(name, 'task_tracker_2026-11-05_0900.json');
+    expect(store.files[name], contains('Paint fence'));
 
     await container.read(exportProvider.notifier).share(BackupFormat.csv);
-    expect(sharer.shared.single.path, endsWith('.csv'));
+    expect(sharer.shared.single.fileName, endsWith('.csv'));
+    expect(sharer.shared.single.content, contains('Paint fence'));
     expect(sharer.shared.single.mimeType, 'text/csv');
-    expect(store.files.keys, hasLength(2));
+    expect(store.files, hasLength(1));
   });
+
+  test(
+    'cancelling the save window saves nothing and is not an error',
+    () async {
+      await seed();
+      store.cancel = true;
+      final name = await container
+          .read(exportProvider.notifier)
+          .save(BackupFormat.json);
+
+      expect(name, isNull);
+      expect(store.files, isEmpty);
+      expect(container.read(exportProvider).isLoading, isFalse);
+      expect(container.read(exportProvider).hasError, isFalse);
+    },
+  );
 
   for (final format in BackupFormat.values) {
     test(

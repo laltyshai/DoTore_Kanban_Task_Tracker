@@ -12,7 +12,7 @@ import 'tasks_provider.dart';
 
 // Platform services; overridden with fakes in tests.
 final backupFileStoreProvider = Provider<BackupFileStore>(
-  (ref) => const DocumentsBackupFileStore(),
+  (ref) => const SystemBackupFileStore(),
 );
 final backupSharerProvider = Provider<BackupSharer>(
   (ref) => const SystemBackupSharer(),
@@ -28,18 +28,42 @@ final backupSummaryProvider = Provider<({int tasks, int ideas})>((ref) {
   return (tasks: all.length - ideas, ideas: ideas);
 });
 
-/// Export: writes a backup file (and optionally shares it).
-/// State is the path of the last saved file; loading while writing.
-final exportProvider = NotifierProvider<ExportNotifier, AsyncValue<String?>>(
+/// Export: saves or shares a backup file. Loading while that is running.
+final exportProvider = NotifierProvider<ExportNotifier, AsyncValue<void>>(
   ExportNotifier.new,
 );
 
-class ExportNotifier extends Notifier<AsyncValue<String?>> {
+class ExportNotifier extends Notifier<AsyncValue<void>> {
   @override
-  AsyncValue<String?> build() => const AsyncData(null);
+  AsyncValue<void> build() => const AsyncData(null);
 
-  /// Saves to the app documents folder; returns the file path.
-  Future<String> save(BackupFormat format) async {
+  /// Lets the user save a backup file. Returns its suggested name, or `null`
+  /// when they cancelled.
+  Future<String?> save(BackupFormat format) => _run(format, (name, text) async {
+    final saved = await ref
+        .read(backupFileStoreProvider)
+        .save(name, text, mimeType: format.mimeType);
+    return saved ? name : null;
+  });
+
+  /// Opens the share sheet with a backup file.
+  Future<void> share(BackupFormat format) => _run(
+    format,
+    (name, text) => ref
+        .read(backupSharerProvider)
+        .share(
+          name,
+          text,
+          mimeType: format.mimeType,
+          subject: 'Task Tracker backup (${format.label})',
+        ),
+  );
+
+  /// Encodes the current data and hands it to [action], tracking progress.
+  Future<T> _run<T>(
+    BackupFormat format,
+    Future<T> Function(String fileName, String text) action,
+  ) async {
     state = const AsyncLoading();
     try {
       final now = ref.read(clockProvider)();
@@ -49,27 +73,16 @@ class ExportNotifier extends Notifier<AsyncValue<String?>> {
         settings: ref.read(settingsProvider),
         tasks: ref.read(tasksProvider),
       );
-      final path = await ref
-          .read(backupFileStoreProvider)
-          .save(format.fileName(now), format.codec.encode(data));
-      state = AsyncData(path);
-      return path;
+      final result = await action(
+        format.fileName(now),
+        format.codec.encode(data),
+      );
+      state = const AsyncData(null);
+      return result;
     } catch (e, st) {
       state = AsyncError(e, st);
       rethrow;
     }
-  }
-
-  /// Saves, then opens the share sheet for the file.
-  Future<void> share(BackupFormat format) async {
-    final path = await save(format);
-    await ref
-        .read(backupSharerProvider)
-        .shareFile(
-          path,
-          mimeType: format.mimeType,
-          subject: 'Task Tracker backup (${format.label})',
-        );
   }
 }
 
