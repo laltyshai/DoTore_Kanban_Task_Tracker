@@ -74,7 +74,7 @@ void main() {
     final name = await container
         .read(exportProvider.notifier)
         .save(BackupFormat.json);
-    expect(name, 'task_tracker_2026-11-05_0900.json');
+    expect(name, 'todore_2026-11-05_0900.json');
     expect(store.files[name], contains('Paint fence'));
 
     await container.read(exportProvider.notifier).share(BackupFormat.csv);

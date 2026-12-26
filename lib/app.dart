@@ -15,7 +15,7 @@ class TaskTrackerApp extends ConsumerWidget {
     final themeMode = ref.watch(settingsProvider.select((s) => s.themeMode));
     final tagColors = ref.watch(tagColorsProvider);
     return MaterialApp(
-      title: 'Task Tracker',
+      title: 'Todore',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),

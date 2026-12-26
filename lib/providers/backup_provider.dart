@@ -55,7 +55,7 @@ class ExportNotifier extends Notifier<AsyncValue<void>> {
           name,
           text,
           mimeType: format.mimeType,
-          subject: 'Task Tracker backup (${format.label})',
+          subject: 'Todore backup (${format.label})',
         ),
   );
 

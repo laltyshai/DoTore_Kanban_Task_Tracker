@@ -161,10 +161,7 @@ void main() {
 
   test('fileName includes date, time and extension', () {
     final now = DateTime(2026, 3, 7, 9, 5);
-    expect(
-      BackupFormat.json.fileName(now),
-      'task_tracker_2026-03-07_0905.json',
-    );
-    expect(BackupFormat.csv.fileName(now), 'task_tracker_2026-03-07_0905.csv');
+    expect(BackupFormat.json.fileName(now), 'todore_2026-03-07_0905.json');
+    expect(BackupFormat.csv.fileName(now), 'todore_2026-03-07_0905.csv');
   });
 }

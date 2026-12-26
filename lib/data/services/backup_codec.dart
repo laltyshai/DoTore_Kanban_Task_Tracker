@@ -44,10 +44,10 @@ enum BackupFormat {
   final String mimeType;
   final BackupCodec codec;
 
-  /// e.g. `task_tracker_2026-11-05_0900.json`.
+  /// e.g. `todore_2026-11-05_0900.json`.
   String fileName(DateTime now) {
     String two(int n) => n.toString().padLeft(2, '0');
-    return 'task_tracker_${now.year}-${two(now.month)}-${two(now.day)}_'
+    return 'todore_${now.year}-${two(now.month)}-${two(now.day)}_'
         '${two(now.hour)}${two(now.minute)}.$extension';
   }
 

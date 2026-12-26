@@ -74,7 +74,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(BackupFormat.csv.description), findsOneWidget);
     await tapVisible(tester, find.text('Save file'));
-    expect(find.text('Saved task_tracker_2026-11-05_0900.csv'), findsOneWidget);
+    expect(find.text('Saved todore_2026-11-05_0900.csv'), findsOneWidget);
     expect(store.files.values.single, contains('One'));
 
     await tester.tap(find.text('JSON'));

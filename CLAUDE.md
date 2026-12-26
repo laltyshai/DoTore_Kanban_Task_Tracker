@@ -29,6 +29,8 @@ Skip a section if it has nothing substantive. Do not pad.
 ## Project facts
 
 - Local-first To-Do / Task Tracker, Android first. No backend; data lives in Hive (`hive_ce`).
+- Name shown to users: **Todore**. Never rename the internal ids (package, `applicationId`,
+  `BackupData.appId`): Android would treat it as a new, empty app and old backups would fail.
 - App is at the repo root. Package name: `flutter_application_3_11`
   (imports: `package:flutter_application_3_11/...`).
 - Flutter 3.47, Dart SDK `^3.13.4`. **State: Riverpod (`flutter_riverpod` 3.x) — not `provider`.**
