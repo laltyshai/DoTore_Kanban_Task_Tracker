@@ -29,6 +29,15 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        getByName("debug") {
+            // One key for every computer. With a different key, `flutter run` uninstalls the
+            // app from the phone first, which deletes its data. The file is not in git: copy
+            // it by hand (docs/SETUP.md). Without it the build fails on purpose.
+            storeFile = file("debug.keystore")
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

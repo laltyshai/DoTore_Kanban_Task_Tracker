@@ -73,7 +73,28 @@ Install them:
 flutter pub get
 ```
 
-## 4. Run
+## 4. Signing key (needed before the first Android build)
+
+Android only updates an app that is signed with the same key. With a different key,
+`flutter run` removes the installed app first, **and its data with it**. So every computer
+must use the same key file: `android/app/debug.keystore`.
+
+The file is ignored by git because this repository is public. On a new computer:
+
+1. Copy `android/app/debug.keystore` from a computer that already builds the app (USB stick or
+   private cloud folder, not a public place) to the same path.
+2. Check that it is the right one. The SHA-256 must start with `E3:17:A4:AD`:
+
+   ```bash
+   keytool -list -v -keystore android/app/debug.keystore -storepass android
+   ```
+
+Without the file the build stops with "Keystore file ... not found". Don't get around that by
+creating a new key if the app on your phone has data you need.
+
+Keep a private copy of the file: if it is lost, the installed app can't be updated.
+
+## 5. Run
 
 Start an emulator (or plug in a device), then:
 
@@ -81,7 +102,7 @@ Start an emulator (or plug in a device), then:
 flutter run
 ```
 
-## 5. Check
+## 6. Check
 
 ```bash
 flutter analyze
