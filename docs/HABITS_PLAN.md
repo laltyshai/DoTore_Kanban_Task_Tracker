@@ -81,12 +81,12 @@ Each phase ends with `flutter analyze` clean and all tests passing.
 - [x] Tests: today unchecked, gaps, month/year/leap-day boundaries, the 29-day "Duo" case.
 
 ### H2: Storage and state
-- [ ] `Habit` with `copyWith`, `==`, JSON round-trip; bad input throws `FormatException`.
-- [ ] `habits` box in `HiveBoxes`; update `test/helpers/test_hive.dart`.
-- [ ] `HabitRepository`, mirroring `TaskRepository` (skips corrupt entries).
-- [ ] `HabitsNotifier`: `add`, `edit`, `delete`, `toggleDay` (ignores future days).
-- [ ] `todayProvider`: refreshed when the app returns to the foreground and on every check.
-- [ ] Tests: model, repository, notifier with a fixed clock.
+- [x] `Habit` with `copyWith`, `==`, JSON round-trip; bad input throws `FormatException`.
+- [x] `habits` box in `HiveBoxes`; update `test/helpers/test_hive.dart`.
+- [x] `HabitRepository`, mirroring `TaskRepository` (skips corrupt entries).
+- [x] `HabitsNotifier`: `add`, `edit`, `delete`, `toggleToday`, `toggleDay` (ignores future days).
+- [x] `todayProvider`: refreshed when the app returns to the foreground and on every check.
+- [x] Tests: model, repository, notifier with a fixed clock.
 
 ### H3: Habits tab
 - [ ] `HabitGridView`: one `CustomPainter` for all squares, as many weeks as the width fits,

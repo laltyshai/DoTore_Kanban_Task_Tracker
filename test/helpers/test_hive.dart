@@ -34,13 +34,15 @@ Future<HiveBoxes> openMemoryHive() async {
   final id = _memoryBoxCounter++;
   final boxes = await Future.wait([
     Hive.openBox<String>('mem_tasks_$id', bytes: Uint8List(0)),
+    Hive.openBox<String>('mem_habits_$id', bytes: Uint8List(0)),
     Hive.openBox<String>('mem_settings_$id', bytes: Uint8List(0)),
   ]);
-  return HiveBoxes(tasks: boxes[0], settings: boxes[1]);
+  return HiveBoxes(tasks: boxes[0], habits: boxes[1], settings: boxes[2]);
 }
 
 Future<void> closeMemoryHive(HiveBoxes boxes) async {
   await boxes.tasks.close();
+  await boxes.habits.close();
   await boxes.settings.close();
 }
 

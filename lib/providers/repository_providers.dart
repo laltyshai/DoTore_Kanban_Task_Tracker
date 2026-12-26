@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/db/hive_setup.dart';
+import '../data/repositories/habit_repository.dart';
 import '../data/repositories/settings_repository.dart';
 import '../data/repositories/task_repository.dart';
 
@@ -14,6 +15,10 @@ final hiveBoxesProvider = Provider<HiveBoxes>(
 
 final taskRepositoryProvider = Provider<TaskRepository>(
   (ref) => TaskRepository(ref.watch(hiveBoxesProvider).tasks),
+);
+
+final habitRepositoryProvider = Provider<HabitRepository>(
+  (ref) => HabitRepository(ref.watch(hiveBoxesProvider).habits),
 );
 
 final settingsRepositoryProvider = Provider<SettingsRepository>(

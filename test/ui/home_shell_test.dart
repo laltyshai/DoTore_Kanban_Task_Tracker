@@ -7,6 +7,8 @@ import 'package:flutter_application_3_11/core/theme/app_colors.dart';
 import 'package:flutter_application_3_11/core/theme/app_theme.dart';
 import 'package:flutter_application_3_11/data/db/hive_setup.dart';
 import 'package:flutter_application_3_11/providers/repository_providers.dart';
+import 'package:flutter_application_3_11/providers/today_provider.dart';
+import 'package:flutter_application_3_11/ui/shell/home_shell.dart';
 
 import '../helpers/test_hive.dart';
 
@@ -54,6 +56,39 @@ void main() {
       expect(find.widgetWithText(AppBar, label), findsOneWidget, reason: label);
       expect(find.text(emptyTitle), findsOneWidget, reason: label);
     }
+  });
+
+  testWidgets('reopening the app on another day updates today', (tester) async {
+    var now = DateTime(2026, 12, 25, 22);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          hiveBoxesProvider.overrideWithValue(boxes),
+          clockProvider.overrideWithValue(() => now),
+        ],
+        child: const TaskTrackerApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(HomeShell)),
+    );
+    expect(container.read(todayProvider), DateTime(2026, 12, 25));
+
+    now = DateTime(2026, 12, 26, 8);
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.pumpAndSettle();
+
+    expect(container.read(todayProvider), DateTime(2026, 12, 26));
   });
 
   test('touch effects are disabled in both themes', () {

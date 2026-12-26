@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../providers/today_provider.dart';
 import '../board/board_screen.dart';
 import '../calendar/calendar_screen.dart';
 import '../messy_can/messy_can_screen.dart';
@@ -8,16 +10,32 @@ import '../widgets/gradient_pill.dart';
 
 /// Bottom navigation with the four main areas of the app.
 /// Uses an [IndexedStack] so each tab keeps its scroll/state when switching.
-/// Stateful only for the selected tab index, which is local, visual-only state.
-class HomeShell extends StatefulWidget {
+/// Stateful only for the selected tab index, which is local, visual-only state,
+/// and to own the listener that refreshes "today" when the app is reopened.
+class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key});
 
   @override
-  State<HomeShell> createState() => _HomeShellState();
+  ConsumerState<HomeShell> createState() => _HomeShellState();
 }
 
-class _HomeShellState extends State<HomeShell> {
+class _HomeShellState extends ConsumerState<HomeShell> {
   int _index = 0;
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onResume: () => ref.read(todayProvider.notifier).refresh(),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
 
   static const _screens = <Widget>[
     BoardScreen(),

@@ -10,10 +10,10 @@ Terms used in this codebase and in explanations. Each entry points to real code.
 | **Subtask** | A checklist line inside a task. Stored inside its task. | `lib/data/models/subtask.dart` |
 | **Status** | Which column/area a task is in: To Do, In Progress, Done, Messy Can. | `TaskStatus` |
 | **Draft** | An unsaved copy of a task's fields while you edit it. Becomes a real `Task` only when you press Save. | `TaskDraft` in `lib/providers/task_editor_provider.dart` |
-| **Box** | A Hive storage file, like one table. We have a `tasks` box and a `settings` box. | `lib/data/db/hive_setup.dart` |
+| **Box** | A Hive storage file, like one table. We have a `tasks`, a `habits` and a `settings` box. | `lib/data/db/hive_setup.dart` |
 | **Board filter** | The chosen labels/categories/priorities plus sort order for the board. Inside one group any value matches; all groups must match. | `BoardFilter` in `lib/data/models/board_filter.dart` |
 | **Comparator** | A function `(a, b) → int` that says which of two tasks comes first (negative = `a` first). Each sort mode has one. | `TaskSortField.compare` |
-| **Repository** | A class that reads and writes one kind of data in a box. Nothing else talks to Hive directly. | `TaskRepository`, `SettingsRepository` |
+| **Repository** | A class that reads and writes one kind of data in a box. Nothing else talks to Hive directly. | `TaskRepository`, `HabitRepository`, `SettingsRepository` |
 
 ## Riverpod (state management)
 
@@ -69,7 +69,11 @@ Terms used in this codebase and in explanations. Each entry points to real code.
 
 | Term | Meaning | In code |
 |---|---|---|
-| **Done day** | A calendar day on which a habit was checked, kept as local midnight. | `doneDays` in `lib/core/utils/streaks.dart` |
+| **Habit** | Something to do every day: name, emoji, color and the days it was done. Saved in Hive. | `lib/data/models/habit.dart` |
+| **Done day** | A calendar day on which a habit was checked, kept as local midnight. | `Habit.doneDays` |
+| **Toggle** | Check a day if it wasn't done, uncheck it if it was. | `HabitsNotifier.toggleToday`, `toggleDay` |
+| **Today** | The current day as local midnight. Refreshed when the app is reopened and when a habit is checked. | `todayProvider` in `lib/providers/today_provider.dart` |
+| **Lifecycle listener** | Flutter object that runs a callback when the app goes to the background or comes back. | `AppLifecycleListener` in `lib/ui/shell/home_shell.dart` |
 | **Current streak** | Done days in a row up to today. While today isn't checked yet, the run ending yesterday still counts. | `Streaks.current` |
 | **Best streak** | The longest run of consecutive done days ever. | `Streaks.best` |
 | **Completion rate** | Share (0 to 1) of the last 30 days that were done; a newer habit counts only from its first day. | `Streaks.completionRate` |
